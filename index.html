@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <style>
+        body { background: #000; color: #d4af37; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { border: 2px solid #d4af37; padding: 30px; border-radius: 15px; width: 400px; text-align: center; box-shadow: 0 0 15px #d4af3755; }
+        input, button, select { width: 100%; padding: 12px; margin: 8px 0; background: #1a1a1a; color: #d4af37; border: 1px solid #d4af37; border-radius: 5px; }
+        #out { font-size: 24px; color: #fff; margin: 20px 0; min-height: 40px; border-bottom: 1px solid #d4af37; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Archivry Note</h1>
+        <input type="text" id="in" placeholder="اكتب النص هنا...">
+        <select id="mode">
+            <option value="toArchivry">عربي إلى أرشيفري</option>
+            <option value="toArabic">أرشيفري إلى عربي</option>
+        </select>
+        <button onclick="go()">ترجمة</button>
+        <div id="out">...</div>
+        <button onclick="copyText()">نسخ النتيجة</button>
+    </div>
+
+    <script>
+        async function go() {
+            const text = document.getElementById('in').value;
+            const mode = document.getElementById('mode').value;
+            const res = await fetch('http://localhost:3000/api/translate', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ text, mode })
+            });
+            const data = await res.json();
+            document.getElementById('out').innerText = data.result;
+        }
+        function copyText() {
+            const text = document.getElementById('out').innerText;
+            navigator.clipboard.writeText(text).then(() => alert("تم النسخ!"));
+        }
+    </script>
+</body>
+</html>
